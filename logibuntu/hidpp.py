@@ -1,6 +1,7 @@
 """Minimal HID++ 2.0 over Linux hidraw (no external deps)."""
 import glob
 import os
+import re
 import select
 import time
 
@@ -28,8 +29,8 @@ def hidraw_nodes():
 
 
 def speaks_hidpp(desc):
-    # Vendor usage page 0xFF00 with long report ID 0x11 marks the HID++ interface.
-    return b"\x06\x00\xff" in desc and b"\x85\x11" in desc
+    # Vendor usage page 0xFFxx (0xFF00; 0xFF43 on G733) with long report ID 0x11 marks the HID++ interface.
+    return re.search(rb"\x06[\x00-\xff]\xff", desc) is not None and b"\x85\x11" in desc
 
 
 class Device:

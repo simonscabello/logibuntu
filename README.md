@@ -20,7 +20,7 @@ Ele fala **HID++ 2.0** direto com o dispositivo via `hidraw`: não tem daemon, n
 
 As configurações do mouse ficam **gravadas na memória dele**, como o modo "memória integrada" do G HUB. Elas valem em qualquer PC, sem o app aberto.
 
-Testado com o **G305 Lightspeed** e o **G533**. Outros modelos com HID++ 2.0 (perfis onboard `0x8100`, DPI `0x2201`) devem funcionar, mas ainda não foram testados. Se você testar, abra uma issue com a saída de `python3 probe.py`.
+Testado com o **G305 Lightspeed**, o **G533** e o **G733**. Outros modelos com HID++ 2.0 (perfis onboard `0x8100`, DPI `0x2201`) devem funcionar, mas ainda não foram testados. Se você testar, abra uma issue com a saída de `python3 probe.py`.
 
 ## Instalação
 

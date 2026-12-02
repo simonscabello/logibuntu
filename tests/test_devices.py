@@ -3,6 +3,7 @@ import unittest
 
 from logibuntu import devices as dv
 from logibuntu import softeq
+from logibuntu.hidpp import speaks_hidpp
 
 
 class FakeDev:
@@ -51,6 +52,13 @@ class Tests(unittest.TestCase):
         self.assertIn('{ output = "eq_band_2:Out" input = "eq_band_3:In" }', conf)
         self.assertNotIn("eq_band_4", conf)
         self.assertIn('target.object = "alsa_output.x"', conf)
+
+
+class HidppInterface(unittest.TestCase):
+    def test_vendor_pages(self):
+        self.assertTrue(speaks_hidpp(bytes.fromhex("0600ff0901a1018511")))  # G305 / receivers
+        self.assertTrue(speaks_hidpp(bytes.fromhex("0643ff0a0202a1018511")))  # G733
+        self.assertFalse(speaks_hidpp(bytes.fromhex("05010906a1018511")))  # keyboard
 
 
 if __name__ == "__main__":
